@@ -1,26 +1,98 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --neon-green: #00FF75;
+  --neon-green-dark: #00CC5A;
+  --neon-green-light: #33FF99;
+  --bg-dark: #0D0D0E;
+  --bg-darker: #050505;
+  --glass-bg: rgba(0, 255, 117, 0.05);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-neon-green: var(--neon-green);
+  --color-bg-dark: var(--bg-dark);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
   }
 }
 
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(0, 255, 117, 0.5),
+                0 0 40px rgba(0, 255, 117, 0.3),
+                0 0 60px rgba(0, 255, 117, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(0, 255, 117, 0.7),
+                0 0 60px rgba(0, 255, 117, 0.5),
+                0 0 90px rgba(0, 255, 117, 0.2);
+  }
+}
+
+@keyframes grid-move {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(50px, 50px);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.3s ease-out;
+}
+
+.animate-glow {
+  animation: glow 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.glow-grid {
+  background-image: 
+    linear-gradient(rgba(0, 255, 117, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 117, 0.1) 1px, transparent 1px);
+  background-size: 50px 50px;
+  animation: grid-move 20s linear infinite;
+}
+
+.glass-effect {
+  background: rgba(13, 13, 14, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 255, 117, 0.2);
+}
+
+.neon-text {
+  text-shadow: 0 0 10px rgba(0, 255, 117, 0.8),
+               0 0 20px rgba(0, 255, 117, 0.6),
+               0 0 30px rgba(0, 255, 117, 0.4);
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg-dark);
+  color: #ffffff;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
 }
